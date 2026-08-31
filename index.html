@@ -1,0 +1,293 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Inter, Helvetica, Arial, sans-serif;
+    color: #191919;
+  }
+
+  .card {
+    max-width: 720px;
+    margin: 20px auto;
+    padding: 42px 36px;
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+  }
+
+  .category {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #8a8a8a;
+    margin-bottom: 22px;
+  }
+
+  .quote {
+    font-size: 25px;
+    line-height: 1.5;
+    font-weight: 600;
+    margin: 0 auto;
+    max-width: 620px;
+  }
+
+  .subtext {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #888;
+  }
+
+  button {
+    margin-top: 28px;
+    padding: 10px 17px;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    background: #f7f7f7;
+    color: #333;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #eeeeee;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      color: #f5f5f5;
+    }
+
+    .card {
+      background: #191919;
+      border-color: #333;
+      box-shadow: none;
+    }
+
+    .category,
+    .subtext {
+      color: #999;
+    }
+
+    button {
+      background: #262626;
+      color: #eee;
+      border-color: #444;
+    }
+
+    button:hover {
+      background: #303030;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="category" id="category">
+    DAILY REMINDER
+  </div>
+
+  <p class="quote" id="quote"></p>
+
+  <div class="subtext" id="subtext">
+    Keep moving forward.
+  </div>
+
+  <button onclick="generateQuote()">
+    ↻ New Quote
+  </button>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   UNLIMITED MOTIVATIONAL QUOTE GENERATOR
+   ========================================================= */
+
+/* LIFE */
+
+const life = [
+
+  "Life becomes clearer when you stop trying to control everything",
+  "The life you want is built one ordinary day at a time",
+  "You don't need a perfect life to appreciate the life you have",
+  "Some seasons are for growing, others are for resting",
+  "Your pace does not determine your worth",
+  "A meaningful life is built from meaningful choices",
+  "Do not rush through the moments you once wished for",
+  "Your life changes when your priorities change",
+  "Not every setback deserves a permanent place in your story",
+  "The direction of your life matters more than your current position",
+  "You can start again without starting from zero",
+  "Peace is sometimes more valuable than progress",
+  "Life rewards people who keep showing up",
+  "Your circumstances can influence you without defining you",
+  "The best chapters often begin after difficult ones"
+];
+
+
+/* PRODUCTIVITY */
+
+const productivity = [
+
+  "Focus on what matters instead of trying to do everything",
+  "One completed task is better than ten unfinished intentions",
+  "Your attention is one of your most valuable resources",
+  "Consistency creates results that motivation alone cannot",
+  "Start with the task you keep avoiding",
+  "A focused hour can accomplish more than an unfocused day",
+  "Progress begins when preparation ends and action starts",
+  "Do less, but do it with greater intention",
+  "Your habits are quietly shaping your future",
+  "Small actions repeated consistently become powerful",
+  "Discipline makes difficult things easier over time",
+  "The best productivity system is one you actually follow",
+  "Protect your mornings from unnecessary distractions",
+  "Finished is often more valuable than perfect",
+  "Momentum comes from taking the next small step"
+];
+
+
+/* GROWTH */
+
+const growth = [
+
+  "Growth often feels uncomfortable before it feels rewarding",
+  "You become capable by doing things that once felt difficult",
+  "Every mistake can become information for your next attempt",
+  "Your future self is built by today's decisions",
+  "You don't need to be better than everyone, only better than yesterday",
+  "Learning slowly is still learning",
+  "Growth begins when comfort stops being the only goal",
+  "Every challenge can teach you something about yourself",
+  "Your potential expands when you consistently challenge your limits",
+  "Be patient with the person you are becoming",
+  "Progress is rarely linear, but it is still progress",
+  "The version of you that you want to become needs practice",
+  "Failure is feedback when you choose to learn from it",
+  "Your abilities grow when you repeatedly use them",
+  "Keep becoming someone your future self will respect"
+];
+
+
+/* =========================================================
+   QUOTE BUILDING BLOCKS
+   ========================================================= */
+
+const openings = [
+
+  "Remember:",
+  "Today, remember:",
+  "A simple reminder:",
+  "Keep this in mind:",
+  "Never forget:",
+  "For today:",
+  "One thing worth remembering:",
+  "Your reminder for today:"
+];
+
+
+const endings = [
+
+  "Keep going.",
+  "Take the next step.",
+  "Stay consistent.",
+  "Trust the process.",
+  "Keep moving forward.",
+  "Give yourself time.",
+  "Choose progress.",
+  "Start again if necessary.",
+  "Do what matters.",
+  "Keep becoming better."
+];
+
+
+/* =========================================================
+   RANDOM HELPERS
+   ========================================================= */
+
+function randomItem(array) {
+  return array[Math.floor(Math.random() * array.length)];
+}
+
+
+/* =========================================================
+   GENERATE QUOTE
+   ========================================================= */
+
+function generateQuote() {
+
+  const categories = [
+    {
+      name: "LIFE",
+      source: life
+    },
+    {
+      name: "PRODUCTIVITY",
+      source: productivity
+    },
+    {
+      name: "GROWTH",
+      source: growth
+    }
+  ];
+
+  const selectedCategory = randomItem(categories);
+
+  const mainQuote = randomItem(selectedCategory.source);
+
+  const opening = randomItem(openings);
+
+  const ending = randomItem(endings);
+
+  /*
+    Combining different elements creates
+    thousands of possible variations.
+  */
+
+  const quote =
+    opening + " " +
+    mainQuote + ". " +
+    ending;
+
+  document.getElementById("category").textContent =
+    selectedCategory.name;
+
+  document.getElementById("quote").textContent =
+    "“" + quote + "”";
+
+  document.getElementById("subtext").textContent =
+    "A little progress every day.";
+}
+
+
+/* =========================================================
+   GENERATE AUTOMATICALLY ON PAGE LOAD / REFRESH
+   ========================================================= */
+
+generateQuote();
+
+</script>
+
+</body>
+</html>
+```
