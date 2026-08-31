@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,93 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-  * {
-    box-sizing: border-box;
-  }
+* {
+  box-sizing: border-box;
+}
 
-  body {
-    margin: 0;
-    background: transparent;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                 Inter, Helvetica, Arial, sans-serif;
-    color: #191919;
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Inter, Helvetica, Arial, sans-serif;
+  color: #191919;
+}
+
+.card {
+  width: 100%;
+  max-width: 720px;
+  margin: 20px auto;
+  padding: 42px 36px;
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+.category {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 22px;
+}
+
+.quote {
+  margin: 0 auto;
+  max-width: 630px;
+  font-size: 25px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.subtext {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #888;
+}
+
+@media (prefers-color-scheme: dark) {
+  html, body {
+    color: #f5f5f5;
   }
 
   .card {
-    max-width: 720px;
-    margin: 20px auto;
-    padding: 42px 36px;
-    background: #ffffff;
-    border: 1px solid #e6e6e6;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    background: #191919;
+    border-color: #333;
+    box-shadow: none;
   }
 
-  .category {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    color: #8a8a8a;
-    margin-bottom: 22px;
-  }
-
-  .quote {
-    font-size: 25px;
-    line-height: 1.5;
-    font-weight: 600;
-    margin: 0 auto;
-    max-width: 620px;
-  }
-
+  .category,
   .subtext {
-    margin-top: 18px;
-    font-size: 14px;
-    color: #888;
+    color: #999;
   }
-
-  button {
-    margin-top: 28px;
-    padding: 10px 17px;
-    border: 1px solid #dedede;
-    border-radius: 10px;
-    background: #f7f7f7;
-    color: #333;
-    font-size: 13px;
-    cursor: pointer;
-  }
-
-  button:hover {
-    background: #eeeeee;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    body {
-      color: #f5f5f5;
-    }
-
-    .card {
-      background: #191919;
-      border-color: #333;
-      box-shadow: none;
-    }
-
-    .category,
-    .subtext {
-      color: #999;
-    }
-
-    button {
-      background: #262626;
-      color: #eee;
-      border-color: #444;
-    }
-
-    button:hover {
-      background: #303030;
-    }
-  }
+}
 </style>
 </head>
 
@@ -104,51 +80,45 @@
     DAILY REMINDER
   </div>
 
-  <p class="quote" id="quote"></p>
+  <div class="quote" id="quote"></div>
 
-  <div class="subtext" id="subtext">
-    Keep moving forward.
+  <div class="subtext">
+    A little progress every day.
   </div>
 
-  <button onclick="generateQuote()">
-    ↻ New Quote
-  </button>
-
 </div>
-
 
 <script>
 
 /* =========================================================
-   UNLIMITED MOTIVATIONAL QUOTE GENERATOR
+   DAILY MOTIVATIONAL QUOTE GENERATOR
+   New quote every day at 4:00 AM IST
    ========================================================= */
 
-/* LIFE */
-
 const life = [
-
   "Life becomes clearer when you stop trying to control everything",
   "The life you want is built one ordinary day at a time",
   "You don't need a perfect life to appreciate the life you have",
-  "Some seasons are for growing, others are for resting",
+  "Some seasons are for growing, while others are for resting",
   "Your pace does not determine your worth",
   "A meaningful life is built from meaningful choices",
   "Do not rush through the moments you once wished for",
   "Your life changes when your priorities change",
-  "Not every setback deserves a permanent place in your story",
-  "The direction of your life matters more than your current position",
   "You can start again without starting from zero",
+  "The direction of your life matters more than your current position",
   "Peace is sometimes more valuable than progress",
-  "Life rewards people who keep showing up",
+  "Every ordinary day is another chance to build an extraordinary life",
   "Your circumstances can influence you without defining you",
-  "The best chapters often begin after difficult ones"
+  "The best chapters often begin after difficult ones",
+  "Life gets better when you focus on what truly matters",
+  "You are allowed to grow at your own pace",
+  "Not every delay is a denial",
+  "The small moments often become the memories that matter most",
+  "A difficult season does not mean you have a difficult life",
+  "Choose a life that feels meaningful, not merely impressive"
 ];
 
-
-/* PRODUCTIVITY */
-
 const productivity = [
-
   "Focus on what matters instead of trying to do everything",
   "One completed task is better than ten unfinished intentions",
   "Your attention is one of your most valuable resources",
@@ -161,16 +131,17 @@ const productivity = [
   "Small actions repeated consistently become powerful",
   "Discipline makes difficult things easier over time",
   "The best productivity system is one you actually follow",
-  "Protect your mornings from unnecessary distractions",
+  "Protect your time from unnecessary distractions",
   "Finished is often more valuable than perfect",
-  "Momentum comes from taking the next small step"
+  "Momentum comes from taking the next small step",
+  "Your future is built during the hours nobody sees",
+  "Focus is saying no to things that do not matter",
+  "You don't need more time; you need fewer distractions",
+  "Start small enough that you cannot talk yourself out of it",
+  "Consistency turns ordinary effort into extraordinary results"
 ];
 
-
-/* GROWTH */
-
 const growth = [
-
   "Growth often feels uncomfortable before it feels rewarding",
   "You become capable by doing things that once felt difficult",
   "Every mistake can become information for your next attempt",
@@ -185,16 +156,15 @@ const growth = [
   "The version of you that you want to become needs practice",
   "Failure is feedback when you choose to learn from it",
   "Your abilities grow when you repeatedly use them",
-  "Keep becoming someone your future self will respect"
+  "Keep becoming someone your future self will respect",
+  "You are stronger than the version of yourself that gave up",
+  "Growth happens when you keep going after motivation disappears",
+  "Every difficult experience can add something to your character",
+  "Improvement begins when excuses end",
+  "Be proud of progress that nobody else can see"
 ];
 
-
-/* =========================================================
-   QUOTE BUILDING BLOCKS
-   ========================================================= */
-
 const openings = [
-
   "Remember:",
   "Today, remember:",
   "A simple reminder:",
@@ -205,9 +175,7 @@ const openings = [
   "Your reminder for today:"
 ];
 
-
 const endings = [
-
   "Keep going.",
   "Take the next step.",
   "Stay consistent.",
@@ -222,72 +190,160 @@ const endings = [
 
 
 /* =========================================================
-   RANDOM HELPERS
+   GET CURRENT DATE IN INDIA
+   The day changes at 4:00 AM IST
    ========================================================= */
 
-function randomItem(array) {
-  return array[Math.floor(Math.random() * array.length)];
+function getIndiaDateKey() {
+
+  const now = new Date();
+
+  const indiaTime = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hour12: false
+  }).formatToParts(now);
+
+  let values = {};
+
+  indiaTime.forEach(part => {
+    if (part.type !== "literal") {
+      values[part.type] = part.value;
+    }
+  });
+
+  let year = Number(values.year);
+  let month = Number(values.month);
+  let day = Number(values.day);
+  let hour = Number(values.hour);
+
+  /*
+    The motivational day begins at 4:00 AM.
+    Before 4 AM, use yesterday's quote.
+  */
+
+  if (hour < 4) {
+    const yesterday = new Date(
+      Date.UTC(year, month - 1, day - 1)
+    );
+
+    year = yesterday.getUTCFullYear();
+    month = yesterday.getUTCMonth() + 1;
+    day = yesterday.getUTCDate();
+  }
+
+  return `${year}-${month}-${day}`;
 }
 
 
 /* =========================================================
-   GENERATE QUOTE
+   SEEDED RANDOM NUMBER
+   Same day = same quote
    ========================================================= */
 
-function generateQuote() {
+function seededRandom(seed) {
+
+  let hash = 0;
+
+  for (let i = 0; i < seed.length; i++) {
+    hash =
+      ((hash << 5) - hash) +
+      seed.charCodeAt(i);
+
+    hash |= 0;
+  }
+
+  const x = Math.sin(hash) * 10000;
+
+  return x - Math.floor(x);
+}
+
+
+function choose(array, seed) {
+
+  const random = seededRandom(seed);
+
+  return array[
+    Math.floor(random * array.length)
+  ];
+}
+
+
+/* =========================================================
+   CREATE DAILY QUOTE
+   ========================================================= */
+
+function generateDailyQuote() {
+
+  const dateKey = getIndiaDateKey();
 
   const categories = [
     {
       name: "LIFE",
-      source: life
+      quotes: life
     },
     {
       name: "PRODUCTIVITY",
-      source: productivity
+      quotes: productivity
     },
     {
       name: "GROWTH",
-      source: growth
+      quotes: growth
     }
   ];
 
-  const selectedCategory = randomItem(categories);
+  const category =
+    choose(categories, dateKey + "-category");
 
-  const mainQuote = randomItem(selectedCategory.source);
+  const main =
+    choose(category.quotes, dateKey + "-main");
 
-  const opening = randomItem(openings);
+  const opening =
+    choose(openings, dateKey + "-opening");
 
-  const ending = randomItem(endings);
+  const ending =
+    choose(endings, dateKey + "-ending");
 
-  /*
-    Combining different elements creates
-    thousands of possible variations.
-  */
-
-  const quote =
-    opening + " " +
-    mainQuote + ". " +
-    ending;
+  const finalQuote =
+    `${opening} ${main}. ${ending}`;
 
   document.getElementById("category").textContent =
-    selectedCategory.name;
+    category.name;
 
   document.getElementById("quote").textContent =
-    "“" + quote + "”";
-
-  document.getElementById("subtext").textContent =
-    "A little progress every day.";
+    `“${finalQuote}”`;
 }
 
 
 /* =========================================================
-   GENERATE AUTOMATICALLY ON PAGE LOAD / REFRESH
+   CHECK FOR 4:00 AM EVERY MINUTE
+   This means the widget updates even if left open.
    ========================================================= */
 
-generateQuote();
+let currentDay = getIndiaDateKey();
+
+setInterval(() => {
+
+  const newDay = getIndiaDateKey();
+
+  if (newDay !== currentDay) {
+
+    currentDay = newDay;
+
+    generateDailyQuote();
+  }
+
+}, 60000);
+
+
+/* INITIAL LOAD */
+
+generateDailyQuote();
 
 </script>
 
 </body>
 </html>
-```
