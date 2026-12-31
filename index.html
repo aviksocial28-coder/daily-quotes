@@ -1,714 +1,158 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily quote</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* =========================================================
-   NOTION EMBED — BASE
-   ========================================================= */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  overflow: hidden;
-  background: #ffffff;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
-  overflow: hidden;
-
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Helvetica,
-    Arial,
-    sans-serif;
-
-  background: #ffffff;
-  color: #191919;
-}
-
-
-/* =========================================================
-   MAIN WIDGET
-   ========================================================= */
-
-.widget {
-  width: 100%;
-  margin: 0;
-  padding: 30px 24px 32px;
-
-  background: #ffffff;
-  color: #191919;
-
-  border: 1px solid #e9e9e9;
-  border-radius: 14px;
-
-  text-align: center;
-
-  overflow: hidden;
-}
-
-
-/* =========================================================
-   CATEGORY
-   ========================================================= */
-
-.category {
-  margin-bottom: 18px;
-
-  font-size: 11px;
-  line-height: 1;
-
-  font-weight: 700;
-  letter-spacing: 1.7px;
-
-  text-transform: uppercase;
-
-  color: #8a8a8a;
-}
-
-
-/* =========================================================
-   QUOTE
-   ========================================================= */
-
-.quote {
-  max-width: 760px;
-  margin: 0 auto;
-
-  font-size: clamp(19px, 3vw, 25px);
-  line-height: 1.45;
-
-  font-weight: 600;
-  letter-spacing: -0.25px;
-
-  color: #191919;
-}
-
-
-/* =========================================================
-   SMALL DIVIDER
-   ========================================================= */
-
-.divider {
-  width: 42px;
-  height: 1px;
-
-  margin: 23px auto 19px;
-
-  background: #d8d8d8;
-
-  position: relative;
-}
-
-.divider::after {
-  content: "";
-
-  position: absolute;
-
-  width: 4px;
-  height: 4px;
-
-  border-radius: 50%;
-
-  background: #b5b5b5;
-
-  left: 50%;
-  top: 50%;
-
-  transform: translate(-50%, -50%);
-}
-
-
-/* =========================================================
-   SUBTEXT
-   ========================================================= */
-
-.subtext {
-  font-size: 13px;
-  line-height: 1.4;
-
-  color: #8b8b8b;
-}
-
-
-/* =========================================================
-   DARK MODE
-   ========================================================= */
-
-@media (prefers-color-scheme: dark) {
-
-  html {
-    background: #191919;
-  }
-
-  body {
-    background: #191919;
-    color: #eeeeee;
-  }
-
-  .widget {
-    background: #191919;
-    color: #eeeeee;
-
-    border-color: #303030;
-  }
-
-  .category {
-    color: #8f8f8f;
-  }
-
-  .quote {
-    color: #eeeeee;
-  }
-
-  .divider {
-    background: #383838;
-  }
-
-  .divider::after {
-    background: #666666;
-  }
-
-  .subtext {
-    color: #888888;
-  }
-}
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 500px) {
-
-  .widget {
-    padding: 26px 18px 28px;
-    border-radius: 12px;
-  }
-
-  .quote {
-    font-size: 19px;
-    line-height: 1.45;
-  }
-
-  .category {
-    margin-bottom: 16px;
-  }
-
-  .divider {
-    margin-top: 20px;
-    margin-bottom: 16px;
-  }
-}
-
+:root{color-scheme:dark;--page:#191919;--card:#252525;--ink:#e3e3e3;--soft:#9b9b9b;--mark:#b4b4b4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:'Hind Siliguri',sans-serif;padding:10px}
+main{max-width:760px;margin:auto;background:var(--card);border-radius:14px;border:1px solid #373737;padding:22px}
+h1{font:600 clamp(1.3rem,4.5vw,1.9rem)/1.35 'Fraunces',serif;text-wrap:balance}
+#bn{font-size:1.1rem;line-height:1.6;color:var(--soft);margin-top:8px}
+label{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding-top:14px;border-top:1px solid #373737;cursor:pointer}
+input{width:20px;height:20px;margin-top:3px;accent-color:var(--mark);flex:none}
+input:checked+span{text-decoration:line-through;color:var(--soft)}
+button{margin-top:16px;background:none;border:1px solid #4a4a4a;background:#2f2f2f;color:var(--ink);border-radius:8px;padding:6px 14px;font:600 .95rem 'Hind Siliguri',sans-serif;cursor:pointer}
 </style>
 </head>
-
-
 <body>
-
-<div class="widget">
-
-  <div
-    class="category"
-    id="category">
-    DAILY REMINDER
-  </div>
-
-  <div
-    class="quote"
-    id="quote">
-  </div>
-
-  <div class="divider"></div>
-
-  <div class="subtext">
-    A little progress every day.
-  </div>
-
-</div>
-
-
+<main>
+  <h1 id="en"></h1>
+  <p id="bn"></p>
+  <label><input type="checkbox" id="done"><span id="task"></span></label>
+  <button id="next">আরেকটা দেখাও</button>
+</main>
 <script>
-
-/* =========================================================
-   DAILY QUOTE ENGINE
-   ========================================================= */
-
-
-/* -------------------------
-   LIFE
-   ------------------------- */
-
-const life = [
-
-  "The life you want is built one ordinary day at a time",
-
-  "You can start again without starting from zero",
-
-  "Your current situation is not your final destination",
-
-  "A meaningful life is built from meaningful choices",
-
-  "Do not rush through the moments you once wished for",
-
-  "Your pace does not determine your worth",
-
-  "The direction of your life matters more than your current position",
-
-  "Some seasons are for growing, while others are for resting",
-
-  "Life becomes clearer when you focus on what truly matters",
-
-  "Not every setback deserves a permanent place in your story",
-
-  "You are allowed to change your mind and choose a better direction",
-
-  "A difficult chapter does not mean the story is over",
-
-  "The small things you appreciate can make ordinary days meaningful",
-
-  "You do not need a perfect life to build a good one",
-
-  "Sometimes the next chapter requires leaving the previous one behind",
-
-  "Your life changes when your priorities change",
-
-  "Protect your peace as carefully as you protect your ambitions",
-
-  "Every morning is another opportunity to begin differently",
-
-  "You have more control over your direction than you think",
-
-  "Build a life you do not constantly need to escape from"
-
-];
-
-
-/* -------------------------
-   PRODUCTIVITY
-   ------------------------- */
-
-const productivity = [
-
-  "Focus on what matters instead of trying to do everything",
-
-  "One completed task is better than ten unfinished intentions",
-
-  "Your attention is one of your most valuable resources",
-
-  "Consistency creates results that motivation alone cannot",
-
-  "Start with the task you keep avoiding",
-
-  "A focused hour can accomplish more than an unfocused day",
-
-  "Finished is often more valuable than perfect",
-
-  "Do less, but do it with greater intention",
-
-  "Your habits are quietly shaping your future",
-
-  "Small actions repeated consistently become powerful",
-
-  "Discipline makes difficult things easier over time",
-
-  "The best productivity system is one you actually follow",
-
-  "Protect your time from unnecessary distractions",
-
-  "Momentum comes from taking the next small step",
-
-  "Your future is built during the hours nobody sees",
-
-  "Focus is choosing what deserves your attention",
-
-  "You do not need more time when you stop wasting the time you have",
-
-  "Start small enough that you cannot talk yourself out of it",
-
-  "Consistency turns ordinary effort into extraordinary results",
-
-  "The most productive day is not the busiest one, but the most intentional one"
-
-];
-
-
-/* -------------------------
-   GROWTH
-   ------------------------- */
-
-const growth = [
-
-  "Growth often feels uncomfortable before it feels rewarding",
-
-  "You become capable by doing things that once felt difficult",
-
-  "Every mistake can become information for your next attempt",
-
-  "Your future self is built by today's decisions",
-
-  "You do not need to be better than everyone, only better than yesterday",
-
-  "Learning slowly is still learning",
-
-  "Growth begins when comfort stops being the only goal",
-
-  "Every challenge can teach you something about yourself",
-
-  "Your potential expands when you consistently challenge your limits",
-
-  "Be patient with the person you are becoming",
-
-  "Progress is rarely linear, but it is still progress",
-
-  "The person you want to become needs practice",
-
-  "Failure becomes useful when you choose to learn from it",
-
-  "Your abilities grow when you repeatedly use them",
-
-  "Keep becoming someone your future self will respect",
-
-  "Growth happens when you continue after motivation disappears",
-
-  "Every difficult experience can add something to your character",
-
-  "Improvement begins when excuses end",
-
-  "Be proud of progress that nobody else can see",
-
-  "You are not behind; you are still becoming"
-
-];
-
-
-/* =========================================================
-   OPENINGS
-   ========================================================= */
-
-const openings = [
-
-  "Remember:",
-
-  "Today, remember:",
-
-  "A simple reminder:",
-
-  "Keep this in mind:",
-
-  "Never forget:",
-
-  "For today:",
-
-  "One thing worth remembering:",
-
-  "Your reminder for today:"
-
-];
-
-
-/* =========================================================
-   ENDINGS
-   ========================================================= */
-
-const endings = [
-
-  "Keep going.",
-
-  "Take the next step.",
-
-  "Stay consistent.",
-
-  "Trust the process.",
-
-  "Keep moving forward.",
-
-  "Give yourself time.",
-
-  "Choose progress.",
-
-  "Start again if necessary.",
-
-  "Do what matters.",
-
-  "Keep becoming better.",
-
-  "Be patient with yourself.",
-
-  "Let today's effort be enough."
-
-];
-
-
-/* =========================================================
-   INDIA DATE
-   ========================================================= */
-
-/*
-   The motivational day starts at 4:00 AM IST.
-
-   Example:
-
-   3:30 AM → previous day's quote
-   4:00 AM → new day's quote
-   11:00 AM → same day's quote
-   11:59 PM → same day's quote
-*/
-
-
-function getIndiaDateKey() {
-
-  const now = new Date();
-
-  const parts =
-    new Intl.DateTimeFormat(
-      "en-US",
-      {
-        timeZone: "Asia/Kolkata",
-
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-
-        hour: "2-digit",
-        hour12: false
-      }
-    ).formatToParts(now);
-
-
-  const data = {};
-
-  parts.forEach(part => {
-
-    if (part.type !== "literal") {
-      data[part.type] = part.value;
-    }
-
-  });
-
-
-  let year = Number(data.year);
-  let month = Number(data.month);
-  let day = Number(data.day);
-  let hour = Number(data.hour);
-
-
-  /*
-     Before 4 AM:
-     use yesterday.
-  */
-
-  if (hour < 4) {
-
-    const previous =
-      new Date(
-        Date.UTC(
-          year,
-          month - 1,
-          day - 1
-        )
-      );
-
-
-    year =
-      previous.getUTCFullYear();
-
-    month =
-      previous.getUTCMonth() + 1;
-
-    day =
-      previous.getUTCDate();
-  }
-
-
-  return [
-    year,
-    String(month).padStart(2, "0"),
-    String(day).padStart(2, "0")
-  ].join("-");
-
-}
-
-
-/* =========================================================
-   SEEDED RANDOM
-   ========================================================= */
-
-function seededRandom(seed) {
-
-  let hash = 0;
-
-  for (
-    let i = 0;
-    i < seed.length;
-    i++
-  ) {
-
-    hash =
-      ((hash << 5) - hash) +
-      seed.charCodeAt(i);
-
-    hash |= 0;
-  }
-
-
-  const value =
-    Math.sin(hash) * 10000;
-
-
-  return value -
-    Math.floor(value);
-}
-
-
-/* =========================================================
-   CHOOSE ITEM
-   ========================================================= */
-
-function choose(array, seed) {
-
-  const random =
-    seededRandom(seed);
-
-  return array[
-    Math.floor(
-      random * array.length
-    )
-  ];
-}
-
-
-/* =========================================================
-   GENERATE DAILY QUOTE
-   ========================================================= */
-
-function generateDailyQuote() {
-
-  const date =
-    getIndiaDateKey();
-
-
-  const categories = [
-
-    {
-      name: "LIFE",
-      quotes: life
-    },
-
-    {
-      name: "PRODUCTIVITY",
-      quotes: productivity
-    },
-
-    {
-      name: "GROWTH",
-      quotes: growth
-    }
-
-  ];
-
-
-  const category =
-    choose(
-      categories,
-      date + "-category"
-    );
-
-
-  const main =
-    choose(
-      category.quotes,
-      date + "-main"
-    );
-
-
-  const opening =
-    choose(
-      openings,
-      date + "-opening"
-    );
-
-
-  const ending =
-    choose(
-      endings,
-      date + "-ending"
-    );
-
-
-  const finalQuote =
-    `${opening} ${main}. ${ending}`;
-
-
-  document
-    .getElementById("category")
-    .textContent =
-    category.name;
-
-
-  document
-    .getElementById("quote")
-    .textContent =
-    `“${finalQuote}”`;
-
-}
-
-
-/* =========================================================
-   INITIAL LOAD
-   ========================================================= */
-
-generateDailyQuote();
-
-
-/* =========================================================
-   LIVE 4 AM CHECK
-   ========================================================= */
-
-/*
-   If Notion keeps the widget open overnight,
-   this checks every minute.
-
-   When India reaches 4:00 AM,
-   the widget automatically changes.
-*/
-
-let currentDay =
-  getIndiaDateKey();
-
-
-setInterval(() => {
-
-  const newDay =
-    getIndiaDateKey();
-
-
-  if (newDay !== currentDay) {
-
-    currentDay = newDay;
-
-    generateDailyQuote();
-
-  }
-
-}, 60000);
-
+const Q=`Start before you feel ready.|তৈরি মনে হওয়ার আগেই শুরু করুন।
+Your wrong answers are your syllabus.|ভুল উত্তরই আপনার আসল সিলেবাস।
+One revised page beats ten forgotten ones.|ভুলে যাওয়া দশ পাতার চেয়ে রিভাইজ করা এক পাতা দামি।
+Speed grows from calm practice.|শান্ত অনুশীলন থেকেই গতি আসে।
+Small days build big results.|ছোট ছোট দিনেই বড় ফল গড়ে।
+A bad mock is free feedback.|খারাপ মক মানে বিনা পয়সার শিক্ষা।
+Show up again today.|আজও আবার বসে পড়ুন।
+Finish one thing fully.|একটা কাজ পুরো শেষ করুন।
+Accuracy first, speed will follow.|আগে নির্ভুলতা, গতি পরে আসবে।
+Tired is fine. Quitting can wait.|ক্লান্তি আসুক, ছাড়বেন না।
+Your only rival is yesterday.|আপনার প্রতিযোগী শুধু গতকালের আপনি।
+Ten questions are better than none.|শূন্যের চেয়ে দশটা প্রশ্ন ভালো।
+Revision turns reading into memory.|রিভিশনই পড়াকে স্মৃতিতে বদলায়।
+Skip the question, keep your calm.|প্রশ্ন ছাড়ুন, মাথা ঠান্ডা রাখুন।
+Effort compounds quietly.|পরিশ্রম নীরবে জমতে থাকে।
+The hard topic is waiting, not winning.|কঠিন টপিক অপেক্ষায় আছে, জিতে যায়নি।
+Plan less, solve more.|পরিকল্পনা কম, সমাধান বেশি।
+A fresh day needs no old guilt.|নতুন দিনে পুরনো আফসোস লাগে না।
+Read it, recall it, repeat it.|পড়ুন, মনে করুন, আবার করুন।
+Consistency beats a perfect timetable.|নিখুঁত রুটিনের চেয়ে ধারাবাহিকতা বড়।
+Every mock teaches your timing.|প্রতিটা মক সময় ব্যবহার শেখায়।
+Doubt shrinks when you practise.|অনুশীলন করলে সন্দেহ কমে।
+Rest well, then return.|ভালো করে বিশ্রাম নিন, তারপর ফিরুন।
+Slow progress is still progress.|ধীরে এগোনোও এগোনো।
+Put the phone away and begin.|ফোন সরিয়ে শুরু করুন।
+Basics win the tough exams.|কঠিন পরীক্ষা জেতায় বেসিক।
+Track it and you can fix it.|হিসাব রাখলে ঠিক করা যায়।
+One section at a time.|এক বারে এক সেকশন।
+Your future desk is built here.|আপনার ভবিষ্যতের চেয়ার এখানেই তৈরি হচ্ছে।
+Make today count once.|আজকের দিনটা কাজে লাগান।
+Practice makes the paper familiar.|অনুশীলনে প্রশ্নপত্র চেনা হয়ে যায়।
+Don't chase every source.|সব বই আর সোর্সের পেছনে ছুটবেন না।
+Begin with five minutes.|পাঁচ মিনিট দিয়ে শুরু করুন।
+Missed yesterday? Start today.|গতকাল হয়নি? আজ শুরু করুন।
+Calculate by heart, save seconds.|মনে মনে হিসাব করুন, সেকেন্ড বাঁচান।
+Good notes are short notes.|ভালো নোট মানে ছোট নোট।
+Discipline carries you on dull days.|একঘেয়ে দিনে নিয়মই টেনে নেয়।
+Read the question twice, answer once.|প্রশ্ন দুবার পড়ুন, উত্তর একবার দিন।
+Weak areas hide your next marks.|দুর্বল জায়গাতেই পরের নম্বর লুকিয়ে।
+Keep the promise you made yourself.|নিজেকে দেওয়া কথা রাখুন।
+Patience is part of preparation.|ধৈর্যও প্রস্তুতির অংশ।
+Learn it well enough to explain it.|এমনভাবে শিখুন যেন বোঝাতে পারেন।
+Guess less, know more.|আন্দাজ কম, জানা বেশি।
+A clear desk invites a clear mind.|গোছানো টেবিল মাথা পরিষ্কার রাখে।
+The result follows the routine.|রুটিনের পিছু পিছু ফল আসে।
+You improve where you look honestly.|সৎভাবে যেখানে তাকাবেন, সেখানেই উন্নতি।
+Test yourself before the exam does.|পরীক্ষার আগে নিজেই নিজেকে পরীক্ষা করুন।
+Stay steady after a high score.|ভালো স্কোরের পরও স্থির থাকুন।
+Stay steady after a low score.|কম স্কোরেও স্থির থাকুন।
+Today's effort is tomorrow's ease.|আজকের কষ্ট কালকের সহজ।
+Close one tab, open one book.|একটা ট্যাব বন্ধ করুন, একটা বই খুলুন।
+Questions reveal what reading hides.|পড়ায় যা লুকায়, প্রশ্নে তা ধরা পড়ে।
+Protect your first study hour.|দিনের প্রথম পড়ার ঘণ্টাটা বাঁচান।
+Do the dull work well.|নীরস কাজটাও ভালো করে করুন।
+Confidence is collected, one set at a time.|আত্মবিশ্বাস জমে এক একটা সেটে।
+Your pace is allowed to be yours.|নিজের গতিতেই চলুন।
+Review before you move ahead.|এগোনোর আগে ফিরে দেখুন।
+Keep going past the middle.|মাঝপথে থামবেন না।
+Prepare as if the date is near.|পরীক্ষা কাছে ভেবে প্রস্তুতি নিন।
+End the day with one win.|একটা জয় দিয়ে দিন শেষ করুন।
+Open the book before the excuses.|অজুহাতের আগে বই খুলুন।
+A clear concept saves many guesses.|পরিষ্কার ধারণা অনেক আন্দাজ বাঁচায়।
+Count the sets, not the hours.|ঘণ্টা নয়, সেট গুনুন।
+Mistakes noticed are marks saved.|ভুল ধরা মানে নম্বর বাঁচা।
+Let the clock train you.|ঘড়িকেই আপনার কোচ বানান।
+An honest score is useful.|সৎ স্কোরই কাজে লাগে।
+Solve first, check later.|আগে সমাধান, পরে মিলিয়ে দেখা।
+Your effort need not be loud.|পরিশ্রমে আওয়াজ লাগে না।
+Return to the topic you left.|ছেড়ে আসা টপিকে ফিরুন।
+A short session still counts.|অল্প সময়ের পড়াও গোনায় ধরে।
+Choose focus over hurry.|তাড়াহুড়ো নয়, মনোযোগ বাছুন।
+Write it once to see it clearly.|একবার লিখলে পরিষ্কার দেখা যায়।
+Hard sets make exam day lighter.|কঠিন সেট পরীক্ষার দিনকে হালকা করে।
+Don't argue with the timetable.|রুটিনের সাথে তর্ক করবেন না।
+Every revision finds something new.|প্রতি রিভিশনে নতুন কিছু ধরা দেয়।
+Leave comparison outside the room.|তুলনা দরজার বাইরে রাখুন।
+Curiosity makes study lighter.|কৌতূহল থাকলে পড়া হালকা লাগে।
+Build the habit, then raise the bar.|আগে অভ্যাস, পরে লক্ষ্য বাড়ান।
+One calm breath, then continue.|একটা লম্বা শ্বাস, তারপর আবার।
+Know why the answer is right.|উত্তরটা কেন ঠিক, সেটা জানুন।
+Do not fear a blank page.|সাদা পাতাকে ভয় পাবেন না।
+The next question is a new chance.|পরের প্রশ্ন মানে নতুন সুযোগ।
+Study the pattern, not just answers.|শুধু উত্তর নয়, প্যাটার্ন বুঝুন।
+Sleep is part of the plan.|ঘুমও পরিকল্পনার অংশ।
+Be strict with time, kind with yourself.|সময়ে কড়া হোন, নিজের প্রতি নরম।
+Yesterday's topic deserves five minutes.|গতকালের টপিককে পাঁচ মিনিট দিন।
+What you practise, you keep.|যা অনুশীলন করেন, তা-ই থাকে।
+Aim for one better answer.|আর একটা উত্তর বেশি ঠিক করুন।
+Quiet mornings can carry long goals.|শান্ত সকাল বড় লক্ষ্য টানতে পারে।
+Make the first step very small.|প্রথম পদক্ষেপটা ছোট রাখুন।
+Don't collect notes; use them.|নোট জমাবেন না, কাজে লাগান।
+A steady hand beats a rushed one.|তাড়াহুড়োর চেয়ে স্থিরতা ভালো।
+Courage is opening the mock analysis.|মকের বিশ্লেষণ খুলতেও সাহস লাগে।
+Your goal deserves today's attention.|লক্ষ্যটা আজকের মনোযোগ চায়।
+Fix one weakness this week.|এই সপ্তাহে একটা দুর্বলতা ঠিক করুন।
+Simple methods, repeated, work.|সহজ পদ্ধতি বারবার করলেই কাজ দেয়।
+Finish the set you started.|শুরু করা সেটটা শেষ করুন।
+Less noise, more practice.|হইচই কম, অনুশীলন বেশি।
+Memory likes to be visited often.|বারবার ফিরলে তবেই মনে থাকে।
+Think clearly, then mark.|ভেবে নিন, তারপর দাগ দিন।
+Growth often looks like repetition.|উন্নতি অনেক সময় পুনরাবৃত্তির মতো দেখায়।
+You can restart at any hour.|যেকোনো সময় আবার শুরু করা যায়।
+Keep your reasons close.|কেন শুরু করেছিলেন, মনে রাখুন।
+Respect the easy questions.|সহজ প্রশ্নকে হালকা নেবেন না।
+A plan works only when opened.|খুলে না দেখলে রুটিন কাজ করে না।
+Let results come in their time.|ফল তার সময়েই আসবে।
+Train your eye to spot traps.|প্রশ্নের ফাঁদ চিনতে চোখ তৈরি করুন।
+Effort today needs no applause.|আজকের পরিশ্রমে হাততালি লাগে না।
+Stay with the problem a little longer.|সমস্যাটার সাথে আর একটু থাকুন।
+Know when to move on.|কখন এগোতে হবে, সেটাও জানুন।
+Small corrections change the total.|ছোট সংশোধনে মোট নম্বর বদলায়।
+Read daily, even a little.|অল্প হলেও রোজ পড়ুন।
+Strength grows where you struggle.|যেখানে আটকান, সেখানেই শক্তি বাড়ে।
+Prepare the mind like a muscle.|মনকেও পেশির মতো তৈরি করুন।
+Don't postpone the revision.|রিভিশন কাল করব বলবেন না।
+Trust the work you have done.|নিজের করা পরিশ্রমে ভরসা রাখুন।
+Silence helps the sums.|চুপচাপ পরিবেশে অঙ্ক ভালো হয়।
+Teach it to an empty chair.|খালি চেয়ারকে পড়িয়ে দেখুন।
+Each day can add one brick.|প্রতিদিন একটা করে ইট গাঁথুন।
+Finish today so tomorrow starts light.|আজ শেষ করুন, কাল হালকা হবে।`.split('\n').map(l=>l.split('|'));
+const C=['গতকালের একটা টপিক ১০ মিনিট রিভাইজ করুন', 'শেষ মকের ৫টা ভুল প্রশ্ন আবার করুন', 'যে টপিক এড়াচ্ছেন, তার ৫টা প্রশ্ন করুন', 'ঘড়ি ধরে একটা পাজল সেট করুন', 'একটা কারেন্ট অ্যাফেয়ার্স কুইজ দিন', 'ফোন দূরে রেখে ২৫ মিনিট পড়ুন', '২০টা সরলীকরণ প্রশ্ন করুন', '১টা রিডিং কম্প্রিহেনশন সেট করুন', '২০টা বর্গ ও ঘন ঝালিয়ে নিন', '৩টা ডেটা ইন্টারপ্রিটেশন সেট করুন', '১০টা নতুন ইংরেজি শব্দ লিখুন', 'দুর্বল সেকশনের একটা ছোট টেস্ট দিন', 'আজকের ভুলগুলো খাতায় লিখুন', '৫টা ব্যাংকিং টার্ম পড়ুন', '১০টা ইনইকুয়ালিটি প্রশ্ন করুন', '১৫ মিনিট পত্রিকার সম্পাদকীয় পড়ুন', 'ঘুমানোর আগে আজকের পড়া মনে করুন'];
+const d=new Date();
+let i=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const $=id=>document.getElementById(id);
+function show(){[$('en').textContent,$('bn').textContent]=Q[i%Q.length];$('task').textContent='আজকের চ্যালেঞ্জ: '+C[i%C.length]+'।';$('done').checked=false}
+$('next').onclick=()=>{i++;show()};
+show();
 </script>
-
 </body>
 </html>
