@@ -1,156 +1,342 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily quote</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--page:#191919;--card:#252525;--ink:#e3e3e3;--soft:#9b9b9b;--mark:#b4b4b4}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--page);color:var(--ink);font-family:'Inter',sans-serif;padding:4px 0}
-main{width:100%;background:var(--card);border-radius:14px;border:1px solid #373737;padding:22px}
-h1{font:600 clamp(1.3rem,4.5vw,1.9rem)/1.35 'Fraunces',serif;text-wrap:balance}
-label{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding-top:14px;border-top:1px solid #373737;cursor:pointer}
-input{width:20px;height:20px;margin-top:3px;accent-color:var(--mark);flex:none}
-input:checked+span{text-decoration:line-through;color:var(--soft)}
-button{margin-top:16px;background:none;border:1px solid #4a4a4a;background:#2f2f2f;color:var(--ink);border-radius:8px;padding:6px 14px;font:600 .95rem 'Inter',sans-serif;cursor:pointer}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Motivation — SBI PO 2027</title>
+  <style>
+    :root {
+      --bg-page: #191919;
+      --bg-card: #252525;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #eceae4;
+      --text-secondary: #b7b5ae;
+      --text-muted: #93918b;
+      --accent-line: rgba(236, 234, 228, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+        Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 780px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .content {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .content.fade-out {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .quote {
+      font-size: clamp(1.18rem, 2.8vw, 1.62rem);
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .author-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .author {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-subtle);
+      margin: 14px 0 12px;
+    }
+
+    .impact {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      padding-left: 12px;
+      border-left: 2px solid var(--accent-line);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 18px 20px;
+      }
+
+      .impact {
+        font-size: 0.84rem;
+      }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <h1 id="en"></h1>
-    <label><input type="checkbox" id="done"><span id="task"></span></label>
-  <button id="next">Show another</button>
-</main>
-<script>
-const Q=`Start before you feel ready.
-Your wrong answers are your syllabus.
-One revised page beats ten forgotten ones.
-Speed grows from calm practice.
-Small days build big results.
-A bad mock is free feedback.
-Show up again today.
-Finish one thing fully.
-Accuracy first, speed will follow.
-Tired is fine. Quitting can wait.
-Your only rival is yesterday.
-Ten questions are better than none.
-Revision turns reading into memory.
-Skip the question, keep your calm.
-Effort compounds quietly.
-The hard topic is waiting, not winning.
-Plan less, solve more.
-A fresh day needs no old guilt.
-Read it, recall it, repeat it.
-Consistency beats a perfect timetable.
-Every mock teaches your timing.
-Doubt shrinks when you practise.
-Rest well, then return.
-Slow progress is still progress.
-Put the phone away and begin.
-Basics win the tough exams.
-Track it and you can fix it.
-One section at a time.
-Your future desk is built here.
-Make today count once.
-Practice makes the paper familiar.
-Don't chase every source.
-Begin with five minutes.
-Missed yesterday? Start today.
-Calculate by heart, save seconds.
-Good notes are short notes.
-Discipline carries you on dull days.
-Read the question twice, answer once.
-Weak areas hide your next marks.
-Keep the promise you made yourself.
-Patience is part of preparation.
-Learn it well enough to explain it.
-Guess less, know more.
-A clear desk invites a clear mind.
-The result follows the routine.
-You improve where you look honestly.
-Test yourself before the exam does.
-Stay steady after a high score.
-Stay steady after a low score.
-Today's effort is tomorrow's ease.
-Close one tab, open one book.
-Questions reveal what reading hides.
-Protect your first study hour.
-Do the dull work well.
-Confidence is collected, one set at a time.
-Your pace is allowed to be yours.
-Review before you move ahead.
-Keep going past the middle.
-Prepare as if the date is near.
-End the day with one win.
-Open the book before the excuses.
-A clear concept saves many guesses.
-Count the sets, not the hours.
-Mistakes noticed are marks saved.
-Let the clock train you.
-An honest score is useful.
-Solve first, check later.
-Your effort need not be loud.
-Return to the topic you left.
-A short session still counts.
-Choose focus over hurry.
-Write it once to see it clearly.
-Hard sets make exam day lighter.
-Don't argue with the timetable.
-Every revision finds something new.
-Leave comparison outside the room.
-Curiosity makes study lighter.
-Build the habit, then raise the bar.
-One calm breath, then continue.
-Know why the answer is right.
-Do not fear a blank page.
-The next question is a new chance.
-Study the pattern, not just answers.
-Sleep is part of the plan.
-Be strict with time, kind with yourself.
-Yesterday's topic deserves five minutes.
-What you practise, you keep.
-Aim for one better answer.
-Quiet mornings can carry long goals.
-Make the first step very small.
-Don't collect notes; use them.
-A steady hand beats a rushed one.
-Courage is opening the mock analysis.
-Your goal deserves today's attention.
-Fix one weakness this week.
-Simple methods, repeated, work.
-Finish the set you started.
-Less noise, more practice.
-Memory likes to be visited often.
-Think clearly, then mark.
-Growth often looks like repetition.
-You can restart at any hour.
-Keep your reasons close.
-Respect the easy questions.
-A plan works only when opened.
-Let results come in their time.
-Train your eye to spot traps.
-Effort today needs no applause.
-Stay with the problem a little longer.
-Know when to move on.
-Small corrections change the total.
-Read daily, even a little.
-Strength grows where you struggle.
-Prepare the mind like a muscle.
-Don't postpone the revision.
-Trust the work you have done.
-Silence helps the sums.
-Teach it to an empty chair.
-Each day can add one brick.
-Finish today so tomorrow starts light.`.split('\n');
-const C=['Revise one of yesterday’s topics for 10 minutes', 'Redo 5 wrong questions from your last mock', 'Solve 5 questions from a topic you avoid', 'Solve one puzzle set against the clock', 'Take one current affairs quiz', 'Study for 25 minutes with your phone away', 'Solve 20 simplification questions', 'Do 1 reading comprehension set', 'Brush up 20 squares and cubes', 'Solve 3 data interpretation sets', 'Write down 10 new English words', 'Take a short test on your weakest section', 'Note today’s mistakes in your notebook', 'Read 5 banking terms', 'Solve 10 inequality questions', 'Read an editorial for 15 minutes', 'Recall today’s study before sleeping'];
-const d=new Date();
-let i=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
-const $=id=>document.getElementById(id);
-function show(){$('en').textContent=Q[i%Q.length];$('task').textContent='Today’s challenge: '+C[i%C.length]+'.';$('done').checked=false}
-$('next').onclick=()=>{i++;show()};
-show();
-</script>
+  <main class="card" aria-live="polite">
+    <div id="content" class="content">
+      <p id="quote" class="quote"></p>
+      <div class="author-row">
+        <span id="author" class="author"></span>
+      </div>
+      <div class="divider"></div>
+      <p id="impact" class="impact"></p>
+    </div>
+  </main>
+
+  <script>
+    const quotes = [
+      {
+        quote: "You have power over your mind—not outside events. Realize this, and you will find strength.",
+        author: "Marcus Aurelius",
+        impact: "You cannot control exam difficulty, cutoffs, or competition, but you fully control today's hours, mock analysis, and calmness under pressure."
+      },
+      {
+        quote: "I believe in giving more than 100% on the field, and I don't really worry about the result if there's great commitment.",
+        author: "MS Dhoni",
+        impact: "Stop obsessing over the final merit list during study hours. Pour your full attention into today's chapter, puzzle, or revision set."
+      },
+      {
+        quote: "You have to play each ball on its merit.",
+        author: "Rahul Dravid",
+        impact: "Treat every mock question and every study day independently. One tough puzzle or bad test score shouldn't ruin the rest of your attempt."
+      },
+      {
+        quote: "Self-belief and hard work will always earn you success.",
+        author: "Virat Kohli",
+        impact: "Talent opens the door, but showing up every day with disciplined effort and quiet confidence is what clears competitive exams."
+      },
+      {
+        quote: "You do not rise to the level of your goals. You fall to the level of your systems.",
+        author: "James Clear",
+        impact: "Wanting SBI PO 2027 isn't enough—your daily timetable, error notebook, and revision routine are what actually get you there."
+      },
+      {
+        quote: "We suffer more often in imagination than in reality.",
+        author: "Seneca",
+        impact: "Overthinking about 'what if I fail' drains more energy than studying ever will. Return your focus to the page in front of you."
+      },
+      {
+        quote: "No great thing is created suddenly.",
+        author: "Epictetus",
+        impact: "Speed in Quant and accuracy in Reasoning are built layer by layer over months. Respect the slow compounding of daily practice."
+      },
+      {
+        quote: "Arise, awake, and stop not till the goal is reached.",
+        author: "Swami Vivekananda",
+        impact: "Momentum breaks when you pause too long after a setback. Rest briefly when tired, then get straight back to your desk."
+      },
+      {
+        quote: "You cannot change your future, but you can change your habits, and surely your habits will change your future.",
+        author: "A. P. J. Abdul Kalam",
+        impact: "Small daily habits—like reading editorials, drilling calculations, and tracking mistakes—quietly reshape your 2027 result."
+      },
+      {
+        quote: "I fear not the man who has practiced 10,000 kicks once, but I fear the man who has practiced one kick 10,000 times.",
+        author: "Bruce Lee",
+        impact: "Revising one standard source deeply beats hoarding ten PDFs. Mastery of basics gives you speed when the clock is ticking."
+      },
+      {
+        quote: "First say to yourself what you would be; and then do what you have to do.",
+        author: "Epictetus",
+        impact: "Decide to act like a future Probationary Officer now—structured, punctual, and accountable—even before the appointment letter arrives."
+      },
+      {
+        quote: "The impediment to action advances action. What stands in the way becomes the way.",
+        author: "Marcus Aurelius",
+        impact: "Your weakest section isn't a roadblock; it's your biggest opportunity to pull ahead of the crowd once you face it directly."
+      },
+      {
+        quote: "Rest at the end, not in the middle.",
+        author: "Kobe Bryant",
+        impact: "Early mock scores don't mean the job is done—and a tired afternoon doesn't mean quit. Save the celebration for after selection."
+      },
+      {
+        quote: "It does not matter how slowly you go as long as you do not stop.",
+        author: "Confucius",
+        impact: "Even on low-energy days, doing one hour of revision keeps your streak alive and prevents losing weeks to guilt and procrastination."
+      },
+      {
+        quote: "It's not that I'm so smart, it's just that I stay with problems longer.",
+        author: "Albert Einstein",
+        impact: "When a DI set or seating puzzle looks confusing, resist jumping straight to the solution. Struggling a few extra minutes rewires your brain."
+      },
+      {
+        quote: "The first principle is that you must not fool yourself—and you are the easiest person to fool.",
+        author: "Richard Feynman",
+        impact: "Be honest in mock analysis. Guessing an answer right doesn't mean you know the concept—log every doubt and close real gaps."
+      },
+      {
+        quote: "Luck is what happens when preparation meets opportunity.",
+        author: "Seneca",
+        impact: "Exam shifts and paper patterns are unpredictable, but thorough preparation turns unexpected questions into scoring chances."
+      },
+      {
+        quote: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
+        author: "Aristotle",
+        impact: "You don't need one heroic 14-hour marathon. Consistent, distraction-free study sessions repeated every week build exam readiness."
+      },
+      {
+        quote: "Take up one idea. Make that one idea your life.",
+        author: "Swami Vivekananda",
+        impact: "For the next year, protect your mental space from distractions. Clear priority multiplies effort when everything aims at one target."
+      },
+      {
+        quote: "Difficulties strengthen the mind, as labor does the body.",
+        author: "Seneca",
+        impact: "Every tough Mains-level mock feels uncomfortable, yet that exact friction is what trains your brain to stay sharp under exam stress."
+      },
+      {
+        quote: "Give me six hours to chop down a tree and I will spend the first four sharpening the axe.",
+        author: "Abraham Lincoln",
+        impact: "Smart planning beats blind effort. Spend time building strong fundamentals and reviewing weak areas before rushing through endless tests."
+      },
+      {
+        quote: "Waste no more time arguing about what a good man should be. Be one.",
+        author: "Marcus Aurelius",
+        impact: "Stop endlessly planning the 'perfect timetable' or watching strategy videos. Close the tab and solve the next twenty questions."
+      },
+      {
+        quote: "Every action you take is a vote for the type of person you wish to become.",
+        author: "James Clear",
+        impact: "Each time you put your phone away and start a timed mock, you reinforce the identity of a disciplined, focused candidate."
+      },
+      {
+        quote: "Failure will never overtake me if my determination to succeed is strong enough.",
+        author: "A. P. J. Abdul Kalam",
+        impact: "A poor percentile today is only feedback, not a verdict. Adjust your method, stay steady, and keep showing up."
+      },
+      {
+        quote: "It is not what happens to you, but how you react to it that matters.",
+        author: "Epictetus",
+        impact: "Two aspirants get the same low mock score: one spirals into self-doubt, the other analyzes every mistake. Your response decides the outcome."
+      },
+      {
+        quote: "Enjoy the game and chase your dreams. Dreams do come true.",
+        author: "Sachin Tendulkar",
+        impact: "Curiosity makes learning stick. When you genuinely enjoy solving puzzles and improving English, preparation feels sustainable rather than heavy."
+      },
+      {
+        quote: "Long-term consistency trumps short-term intensity.",
+        author: "Bruce Lee",
+        impact: "Six focused hours every day for months will outperform sporadic bursts followed by burnout. Pace yourself like a marathon runner."
+      },
+      {
+        quote: "It is not because things are difficult that we do not dare; it is because we do not dare that things are difficult.",
+        author: "Seneca",
+        impact: "Descriptive writing, Quant arithmetic, or English comprehension seem intimidating only until you start practicing them daily."
+      },
+      {
+        quote: "The journey of a thousand miles begins with one step.",
+        author: "Lao Tzu",
+        impact: "When the full syllabus feels overwhelming, shrink it down. Open one topic, set a 25-minute timer, and complete just the first step."
+      },
+      {
+        quote: "When we are no longer able to change a situation, we are challenged to change ourselves.",
+        author: "Viktor Frankl",
+        impact: "You cannot lower competition or simplify banking exams, so respond by upgrading your focus, time management, and emotional resilience."
+      },
+      {
+        quote: "Do what you can, with what you have, where you are.",
+        author: "Theodore Roosevelt",
+        impact: "You don't need perfect conditions, expensive courses, or a spotless day to make progress. Use today's resources and move forward."
+      },
+      {
+        quote: "All power is within you; you can do anything and everything.",
+        author: "Swami Vivekananda",
+        impact: "Doubting your background or past grades only slows you down. Your capacity to learn grows sharply the moment you commit fully."
+      },
+      {
+        quote: "He who has a why to live can bear almost any how.",
+        author: "Friedrich Nietzsche",
+        impact: "Whenever boredom or fatigue hits, reconnect with why clearing SBI PO matters to you and your family. A clear reason fuels discipline."
+      },
+      {
+        quote: "Very little is needed to make a happy life; it is all within yourself, in your way of thinking.",
+        author: "Marcus Aurelius",
+        impact: "A calm mind studies faster and retains more. Protect your peace by cutting unnecessary comparisons with other aspirants."
+      },
+      {
+        quote: "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.",
+        author: "A. P. J. Abdul Kalam",
+        impact: "Keep your 2027 goal vividly in mind, then immediately translate that ambition into today's concrete checklist."
+      },
+      {
+        quote: "The most important thing is to try and inspire people so that they can be great in whatever they want to do.",
+        author: "Kobe Bryant",
+        impact: "Think of your preparation as building self-respect and discipline that will serve you far beyond the exam hall."
+      }
+    ];
+
+    const contentEl = document.getElementById("content");
+    const quoteEl = document.getElementById("quote");
+    const authorEl = document.getElementById("author");
+    const impactEl = document.getElementById("impact");
+
+    // Shift the day boundary so the quote rolls over every day at 1:00 AM local time.
+    function getQuoteIndexForNow() {
+      const now = new Date();
+      const shifted = new Date(now.getTime() - 60 * 60 * 1000);
+      const dayNumber = Math.floor(
+        Date.UTC(shifted.getFullYear(), shifted.getMonth(), shifted.getDate()) / 86400000
+      );
+      return ((dayNumber % quotes.length) + quotes.length) % quotes.length;
+    }
+
+    function renderQuote(item) {
+      quoteEl.textContent = item.quote;
+      authorEl.textContent = `— ${item.author}`;
+      impactEl.textContent = item.impact;
+    }
+
+    let currentIndex = getQuoteIndexForNow();
+    renderQuote(quotes[currentIndex]);
+
+    // If the Notion page stays open past 1:00 AM, update smoothly without refresh.
+    function checkForRollover() {
+      const nextIndex = getQuoteIndexForNow();
+      if (nextIndex !== currentIndex) {
+        currentIndex = nextIndex;
+        contentEl.classList.add("fade-out");
+        setTimeout(() => {
+          renderQuote(quotes[currentIndex]);
+          contentEl.classList.remove("fade-out");
+        }, 250);
+      }
+    }
+
+    setInterval(checkForRollover, 30000);
+  </script>
 </body>
 </html>
